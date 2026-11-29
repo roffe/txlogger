@@ -79,7 +79,7 @@ Section "txlogger" SecCore
   FILE ..\txlogger.exe
   FILE ..\dist\canusbdrv64.dll
   FILE ..\vcpkg\packages\libusb_x64-windows\bin\libusb-1.0.dll
-  FILE C:\Progra~2\Kvaser\Canlib\Bin\canlib32.dll
+  FILE C:\Progra~2\Kvaser\Canlib\bin_x64\canlib32.dll
   FILE ..\debug.bat
   
   ;Store installation folder
