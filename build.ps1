@@ -30,9 +30,11 @@ $current_path = Get-Location
 
 if ($j2534proxy) {
     Write-Output "Building j2534proxy.exe"
+    $version = (Select-String -Path FyneApp.toml -Pattern '^Version = "(.+)"').Matches[0].Groups[1].Value
+    go run github.com/tc-hib/go-winres@v0.3.3 simply --arch 386 --manifest cli --icon Icon.png --product-name txlogger --file-description "J2534 proxy for txlogger" --original-filename j2534proxy.exe --product-version $version --file-version $version --out j2534proxy\rsrc
     $env:GOOS = "windows"
     $env:GOARCH = "386"
-    go build -tags="j2534" -ldflags '-s -w -H=windowsgui' -o j2534proxy.exe .\j2534proxy
+    go build -tags="j2534" -ldflags '-s -w' -o j2534proxy.exe .\j2534proxy
 }
 
 if ($txlogger) {

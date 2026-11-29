@@ -22,6 +22,7 @@ tmp2
 debug.log
 symbols.txt
 *.o
+j2534proxy/*.syso
 lzhuf/lzhuf.dll
 logs
 layouts/*
