@@ -1,3 +1,7 @@
+# 2.2.4
+- Fixed Avira, CrowdStrike and a few other virus scanners flagging j2534proxy.exe, the helper that loads 32-bit J2534 drivers, as a trojan. It was a false positive. The exe now carries version info, a manifest and an icon like txlogger.exe does
+- Fixed Kvaser adapters not working when txlogger was installed with txlogger_setup.exe. The installer shipped the 32-bit canlib32.dll, which the 64-bit txlogger can't load. The zip already had the right one
+
 # 2.2.3
 - Settings, CAN: the port drop down now shows what is plugged into each port, like "CANUSB · ttyUSB0 · LAWICEL · S/N LWSXKNIO · 0403:6001", so you no longer have to guess which COM port or ttyUSB is your adapter. The list is read again every time you open it. On Linux the port is saved by its /dev/serial/by-id name, which stays with the adapter when it's plugged into another USB port or the order changes after a reboot. The Info row under it says in green what is plugged into the chosen port, or in red that it isn't plugged in
 - Matrix builder: the new "Axes from map" button fills in the X and Y axis from a map in the loaded binary, so the matrix gets the same shape as for example BFuelCal.Map without typing every value in by hand. Pick the map from the menu and the number of columns and rows follows
