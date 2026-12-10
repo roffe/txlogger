@@ -77,6 +77,8 @@ github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974 h1:0sTHqcaQMYaRote/EY
 github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974/go.mod h1:qJAMUtwoSym/Ybjw8xt/iwCm19aAGiJtmSILHm6QHmY=
 github.com/roffe/ecusymbol v1.3.0 h1:hyDEfkGF7xeSFDmSTb4IKPFhr8RX8TyGBnjKPsm67/s=
 github.com/roffe/ecusymbol v1.3.0/go.mod h1:qoDxW9dTubPJZS4MF4o/aLiyR12Dr2g3a6jY2x/o5gI=
+github.com/roffe/ecusymbol v1.4.0 h1:YK7kgjM8V9z49vJmKvFfw/SLq4r/7+G38twLOyswXz4=
+github.com/roffe/ecusymbol v1.4.0/go.mod h1:qoDxW9dTubPJZS4MF4o/aLiyR12Dr2g3a6jY2x/o5gI=
 github.com/roffe/fyne/v2 v2.0.0-20261126185115-8006a7a6f08a h1:VGIeMdYNCKpcvsLYHL+bLqx2rvQnYuysBefbMohGvS0=
 github.com/roffe/fyne/v2 v2.0.0-20261126185115-8006a7a6f08a/go.mod h1:QspRO824IQ8MSlf7NTR5Ioo06Vo++ui/aeTr8VeM+Lo=
 github.com/roffe/gocan/v2 v2.2.0 h1:Csf7LiFJuo71E6eheVgREHLE1xKbmGb+EnGNKSfr8/Y=
