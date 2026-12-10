@@ -101,7 +101,7 @@ type Profile struct {
 //     preset.
 //  4. Flashing is a separate registry: Register an EcuInfo from the client
 //     package (pkg/ecu/t7 etc.); canflasher lists it by itself.
-var profiles = []*Profile{&t5Profile, &t7Profile, &t8Profile, &aw55Profile}
+var profiles = []*Profile{&t5Profile, &t7Profile, &t8Profile, &aw55Profile, &rdcmProfile}
 
 // Profiles returns every selectable ECU's profile, in selector order.
 func Profiles() []*Profile { return profiles }

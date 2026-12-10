@@ -10,7 +10,7 @@ import (
 )
 
 func TestProfiles(t *testing.T) {
-	if got := ProfileNames(); !slices.Equal(got, []string{"T5", "T7", "T8", "AW55"}) {
+	if got := ProfileNames(); !slices.Equal(got, []string{"T5", "T7", "T8", "AW55", "RDCM"}) {
 		t.Fatalf("selector order changed: %v", got)
 	}
 	for _, p := range Profiles() {
