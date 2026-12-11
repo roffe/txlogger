@@ -19,7 +19,7 @@ require (
 	github.com/hajimehoshi/go-mp3 v0.3.4
 	github.com/roffe/bdmtool/v3 v3.0.12
 	github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974
-	github.com/roffe/ecusymbol v1.5.0
+	github.com/roffe/ecusymbol v1.5.2
 	github.com/roffe/gocan/v2 v2.2.0
 	github.com/stretchr/testify v1.12.1
 	github.com/yuin/gopher-lua v1.1.2
