@@ -76,8 +76,9 @@ var loggers = map[string]func(Config, LogWriter) (IClient, error){
 		}
 		return NewT5(cfg, lw)
 	},
-	"T7": NewT7,
-	"T8": NewT8,
+	"T7":   NewT7,
+	"T8":   NewT8,
+	"RDCM": NewRDCM,
 }
 
 func New(cfg Config) (IClient, string, error) {

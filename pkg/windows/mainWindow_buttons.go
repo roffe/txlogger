@@ -275,7 +275,7 @@ func (mw *MainWindow) newDashboardBtn() *ttwidget.Button {
 }
 
 func (mw *MainWindow) startLogging() {
-	if mw.symbolList.Count() == 0 {
+	if mw.symbolList.Count() == 0 && mw.profile().Name != "RDCM" {
 		mw.Error(fmt.Errorf("no symbols selected for logging"))
 		return
 	}
