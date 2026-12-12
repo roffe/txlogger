@@ -2,8 +2,8 @@ fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4 h1:149/+Wa5EsLLXfyj2pdTmvn
 fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4/go.mod h1:RVwqP9nYMo7h5zViCBHri2FgjXF7H2cub7MAq4NSoLs=
 github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
 github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
-github.com/FyshOS/fancyfs v0.0.1 h1:kgvm7VvwOMLkYTqSflplp62SlMVWQ2uAoHw9CXwXHYg=
-github.com/FyshOS/fancyfs v0.0.1/go.mod h1:S5SHVz/5R72iCXOxCqdcyTPSlg3JxNd0gaHyGBSrY8A=
+github.com/FyshOS/fancyfs v0.0.2 h1:gcReFTmp4pkL0aI0TiG16zZJPXnLMhSljkwMGyZtX4I=
+github.com/FyshOS/fancyfs v0.0.2/go.mod h1:TnLbl8wwCAwBk+TEvIvJ/Xl90vjhyA4abwzvyreVkjI=
 github.com/Microsoft/go-winio v0.6.4 h1:kJF2pamtYCWXf0xAT8sAkwKC0pMl2HYBrRPHAqyUc+g=
 github.com/Microsoft/go-winio v0.6.4/go.mod h1:1xl5JXG4ze/m74GH6Dc4Mwxfc3VL5siRVQjIAlHH07U=
 github.com/anthonynsimon/bild v0.17.1 h1:CVcoR+jxUx++UBXpVJHTjt7RmfEbsnhtlqPR5utSfiU=
@@ -75,14 +75,10 @@ github.com/roffe/bdmtool/v3 v3.0.12 h1:csJF5Zggolw4CtdUGfz48DJR9nPAZyWToLhJsQ4oX
 github.com/roffe/bdmtool/v3 v3.0.12/go.mod h1:LZgvC0bxDFz07w7Vw+ymrp+9zLODmOqylXrnMoJq7tE=
 github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974 h1:0sTHqcaQMYaRote/EYtlRXixwaCrR7nUkFQqEAioX5A=
 github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974/go.mod h1:qJAMUtwoSym/Ybjw8xt/iwCm19aAGiJtmSILHm6QHmY=
-github.com/roffe/ecusymbol v1.3.0 h1:hyDEfkGF7xeSFDmSTb4IKPFhr8RX8TyGBnjKPsm67/s=
-github.com/roffe/ecusymbol v1.3.0/go.mod h1:qoDxW9dTubPJZS4MF4o/aLiyR12Dr2g3a6jY2x/o5gI=
-github.com/roffe/ecusymbol v1.4.0 h1:YK7kgjM8V9z49vJmKvFfw/SLq4r/7+G38twLOyswXz4=
-github.com/roffe/ecusymbol v1.4.0/go.mod h1:qoDxW9dTubPJZS4MF4o/aLiyR12Dr2g3a6jY2x/o5gI=
 github.com/roffe/ecusymbol v1.5.2 h1:Q6KhzyUghNg+sHtMcCc37280LkgTJDu1LWhMGhXrPuk=
 github.com/roffe/ecusymbol v1.5.2/go.mod h1:qoDxW9dTubPJZS4MF4o/aLiyR12Dr2g3a6jY2x/o5gI=
-github.com/roffe/fyne/v2 v2.0.0-20261126185115-8006a7a6f08a h1:VGIeMdYNCKpcvsLYHL+bLqx2rvQnYuysBefbMohGvS0=
-github.com/roffe/fyne/v2 v2.0.0-20261126185115-8006a7a6f08a/go.mod h1:QspRO824IQ8MSlf7NTR5Ioo06Vo++ui/aeTr8VeM+Lo=
+github.com/roffe/fyne/v2 v2.0.0-20261212174045-97e61d70352c h1:9GEbZyDtehOXl7N8ArAGQEhpQWezLk4EqH9IAYR18WQ=
+github.com/roffe/fyne/v2 v2.0.0-20261212174045-97e61d70352c/go.mod h1:dY40A5pYRARONfcB6xYbZWVdyOvALzC/8LUxiKTOJho=
 github.com/roffe/gocan/v2 v2.2.0 h1:Csf7LiFJuo71E6eheVgREHLE1xKbmGb+EnGNKSfr8/Y=
 github.com/roffe/gocan/v2 v2.2.0/go.mod h1:YDqeON1C2dXEvIyRzzpIafK2U5r0SQsOFutcoa9CQ/o=
 github.com/roffe/gowgpu v0.0.0-20261116233338-127a502404a1 h1:leTtJlLiyI5XTChgT1fNlI7RA6CyY+3YFeHyuAKOTJ4=
