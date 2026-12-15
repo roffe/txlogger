@@ -3,7 +3,7 @@ module github.com/roffe/txlogger
 go 1.27.2
 
 //replace github.com/roffe/ecusymbol => ../ecusymbol
-replace fyne.io/fyne/v2 => github.com/roffe/fyne/v2 v2.0.0-20261212174045-97e61d70352c
+replace fyne.io/fyne/v2 => github.com/roffe/fyne/v2 v2.0.0-20261215123803-0556ae8f2f50
 
 //replace go.bug.st/serial => ../../../go.bug.st/serial
 
