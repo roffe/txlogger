@@ -1,3 +1,6 @@
+# 2.2.5
+- Fixed map windows ending up with the title bar or close button outside the workspace on small screens. Windows now move back in when you shrink txlogger, load an old layout or use the floating arrangement, and a window wider than the workspace can be dragged left to reach its close button
+
 # 2.2.4
 - Fixed Avira, CrowdStrike and a few other virus scanners flagging j2534proxy.exe, the helper that loads 32-bit J2534 drivers, as a trojan. It was a false positive. The exe now carries version info, a manifest and an icon like txlogger.exe does
 - Fixed Kvaser adapters not working when txlogger was installed with txlogger_setup.exe. The installer shipped the 32-bit canlib32.dll, which the 64-bit txlogger can't load. The zip already had the right one

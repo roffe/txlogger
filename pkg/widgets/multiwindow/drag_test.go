@@ -68,3 +68,81 @@ func TestDragClampOversizedWindow(t *testing.T) {
 		t.Fatalf("oversized window left the viewport origin: %v", got)
 	}
 }
+
+type fixedMin struct {
+	widget.Label
+	min fyne.Size
+}
+
+func (f *fixedMin) MinSize() fyne.Size { return f.min }
+
+func newLockedViewport(t *testing.T, contentMin fyne.Size) (fyne.Window, *MultipleWindows, *InnerWindow) {
+	t.Helper()
+	test.NewTempApp(t)
+
+	m := NewMultipleWindows()
+	m.LockViewport = true
+	win := test.NewTempWindow(t, m)
+	win.Resize(fyne.NewSize(1000, 800))
+
+	content := &fixedMin{min: contentMin}
+	content.ExtendBaseWidget(content)
+	w := NewInnerWindow("a", content)
+	m.Add(w)
+	return win, m, w
+}
+
+func TestViewportShrinkKeepsWindowReachable(t *testing.T) {
+	win, m, w := newLockedViewport(t, fyne.NewSize(300, 200))
+	w.Move(fyne.NewPos(600, 500))
+
+	win.Resize(fyne.NewSize(800, 450))
+	want := m.content.Size().Subtract(w.Size())
+	if got := w.Position(); got != fyne.NewPos(want.Width, want.Height) {
+		t.Fatalf("position after shrink = %v, want %v", got, want)
+	}
+
+	pos := w.Position()
+	m.content.Resize(fyne.NewSize(0, 0)) // minimizing on Windows reports an empty viewport
+	if got := w.Position(); got != pos {
+		t.Fatalf("empty viewport moved the window to %v, want %v", got, pos)
+	}
+}
+
+func TestWideWindowCanSlideToCloseButton(t *testing.T) {
+	win, m, w := newLockedViewport(t, fyne.NewSize(1200, 200))
+	r := test.TempWidgetRenderer(t, w).(*innerWindowRenderer)
+
+	r.title.Dragged(&fyne.DragEvent{
+		PointEvent: fyne.PointEvent{AbsolutePosition: fyne.NewPos(100, 10)},
+		Dragged:    fyne.Delta{DX: -600},
+	})
+	r.title.DragEnd()
+	if got, want := w.Position().X, m.content.Size().Width-w.Size().Width; got != want {
+		t.Fatalf("x = %v, want %v", got, want)
+	}
+
+	btn := r.buttons[2].b
+	center := fyne.CurrentApp().Driver().AbsolutePositionForObject(btn).AddXY(btn.Size().Width/2, btn.Size().Height/2)
+	test.TapCanvas(win.Canvas(), center)
+	if len(m.Windows()) != 0 {
+		t.Fatal("close button not reachable")
+	}
+}
+
+func TestTallWindowTitleStaysVisible(t *testing.T) {
+	_, m, w := newLockedViewport(t, fyne.NewSize(300, 1000))
+
+	m.Arrange(&FloatingArranger{})
+	if got := w.Position().Y; got != 0 {
+		t.Fatalf("floating arrange: y = %v, want 0", got)
+	}
+
+	saved := []WindowProperties{{Title: "a", Ratios: WindowRatio{Y: -0.5, W: 0.5, H: 1.5}}}
+	if err := m.LoadLayout(saved); err != nil {
+		t.Fatal(err)
+	}
+	if got := w.Position().Y; got != 0 {
+		t.Fatalf("restored layout: y = %v, want 0", got)
+	}
+}

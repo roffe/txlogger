@@ -3,7 +3,8 @@ package multiwindow
 import "fyne.io/fyne/v2"
 
 type multiWinLayout struct {
-	mw *MultipleWindows
+	mw       *MultipleWindows
+	viewport fyne.Size
 }
 
 func (m *multiWinLayout) Layout(objects []fyne.CanvasObject, _ fyne.Size) {
@@ -13,6 +14,14 @@ func (m *multiWinLayout) Layout(objects []fyne.CanvasObject, _ fyne.Size) {
 		w.Resize(fyne.NewSize(max(minSize.Width, size.Width), max(minSize.Height, size.Height)))
 	}
 	if m.mw != nil {
+		if size := m.mw.content.Size(); size != m.viewport {
+			m.viewport = size
+			for _, w := range m.mw.windows {
+				if !w.minimized {
+					w.Move(m.mw.confine(w.Position(), w.Size()))
+				}
+			}
+		}
 		m.mw.layoutTray() // keep minimized windows docked to the bottom on resize
 	}
 }

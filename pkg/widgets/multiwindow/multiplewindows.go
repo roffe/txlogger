@@ -67,23 +67,17 @@ func (m *MultipleWindows) Add(w *InnerWindow, startPosition ...fyne.Position) bo
 
 	m.windows = append(m.windows, w)
 
+	pos := m.openOffset
 	if len(startPosition) == 0 {
-		w.Move(m.openOffset)
 		m.openOffset = m.openOffset.AddXY(15, 15)
 		if m.openOffset.X > 150 {
 			m.openOffset.X = 0
 			m.openOffset.Y = 0
 		}
-	} else if len(startPosition) == 1 {
-		if m.LockViewport {
-			size := w.MinSize()
-			bounds := m.content.Size()
-			startPosition[0].X = common.Clamp(startPosition[0].X, 0, max(0, bounds.Width-size.Width))
-			startPosition[0].Y = common.Clamp(startPosition[0].Y, 0, max(0, bounds.Height-size.Height))
-		}
-		// w.Move(startPosition[0].SubtractXY(w.MinSize().Width*0.5, 80))
-		w.Move(startPosition[0])
+	} else {
+		pos = startPosition[0]
 	}
+	w.Move(m.confine(pos, w.MinSize()))
 
 	m.content.Add(w)
 	m.raise(w)
@@ -268,6 +262,21 @@ func (m *MultipleWindows) refreshChildren() {
 	m.content.Refresh()
 }
 
+// confine limits pos so the title bar of a window of the given size stays
+// reachable when LockViewport is set. A window wider than the viewport can
+// slide left far enough to show its right edge.
+func (m *MultipleWindows) confine(pos fyne.Position, size fyne.Size) fyne.Position {
+	bounds := m.content.Size()
+	if !m.LockViewport || bounds.Width <= 0 || bounds.Height <= 0 {
+		return pos
+	}
+	spare := bounds.Subtract(size)
+	return fyne.NewPos(
+		common.Clamp(pos.X, min(0, spare.Width), max(0, spare.Width)),
+		common.Clamp(pos.Y, 0, max(0, spare.Height)),
+	)
+}
+
 func (m *MultipleWindows) setupChild(w *InnerWindow) {
 	w.OnDragged = func(ev *fyne.DragEvent) {
 		// ev.Dragged is the total delta since the drag started, so the clamp
@@ -286,14 +295,7 @@ func (m *MultipleWindows) setupChild(w *InnerWindow) {
 			return
 		}
 
-		newPos := w.dragStartPos.AddXY(ev.Dragged.DX, ev.Dragged.DY)
-		if m.LockViewport {
-			size := w.Size()
-			bounds := m.content.Size()
-			newPos.X = common.Clamp(newPos.X, 0, max(0, bounds.Width-size.Width))
-			newPos.Y = common.Clamp(newPos.Y, 0, max(0, bounds.Height-size.Height))
-		}
-		w.Move(newPos)
+		w.Move(m.confine(w.dragStartPos.AddXY(ev.Dragged.DX, ev.Dragged.DY), w.Size()))
 	}
 
 	w.OnResized = func(direction resizeDirection, ev *fyne.DragEvent) {
@@ -350,7 +352,7 @@ func (m *MultipleWindows) setupChild(w *InnerWindow) {
 			w.preMinimizedPos = w.Position()
 		} else {
 			w.Resize(w.preMinimizedSize)
-			w.Move(w.preMinimizedPos)
+			w.Move(m.confine(w.preMinimizedPos, w.preMinimizedSize))
 			m.Raise(w)
 		}
 		w.Refresh()
@@ -384,13 +386,14 @@ func (m *MultipleWindows) setupChild(w *InnerWindow) {
 			})
 			rm.Start()
 		} else {
-			am := canvas.NewPositionAnimation(w.Position(), w.preMaximizedPos, 250*time.Millisecond, func(pos fyne.Position) {
-				w.Move(pos)
-			})
-			am.Start()
 			if w.preMaximizedSize == w.Size() {
 				w.preMaximizedSize = w.MinSize()
 			}
+			restorePos := m.confine(w.preMaximizedPos, w.preMaximizedSize.Max(w.MinSize()))
+			am := canvas.NewPositionAnimation(w.Position(), restorePos, 250*time.Millisecond, func(pos fyne.Position) {
+				w.Move(pos)
+			})
+			am.Start()
 			rm := canvas.NewSizeAnimation(w.Size(), w.preMaximizedSize, 250*time.Millisecond, func(sz fyne.Size) {
 				w.Resize(sz)
 			})
@@ -432,7 +435,7 @@ func (m *MultipleWindows) LoadLayout(windows []WindowProperties) error {
 					float32(h.PreMaximizedSize.W*float64(viewportSize.Width)),
 					float32(h.PreMaximizedSize.H*float64(viewportSize.Height)),
 				)
-				w.Move(position)
+				w.Move(m.confine(position, size.Max(w.MinSize())))
 				w.Resize(size)
 				w.SetMaximized(h.Maximized, preMaxPos, preMaxSize)
 				break
