@@ -96,6 +96,8 @@ type InnerWindow struct {
 	dragStartSize fyne.Size
 
 	onClose func() `json:"-"`
+
+	owner *MultipleWindows
 }
 
 // NewInnerWindow creates a new window border around the given `content`, displaying the `title` along the top.
@@ -137,6 +139,16 @@ func NewSystemWindowWithIcon(title string, content fyne.CanvasObject, icon fyne.
 	w := NewSystemWindow(title, content)
 	w.Icon = icon
 	return w
+}
+
+// MinSize is never taller than a locked viewport; content that does not fit
+// scrolls inside the window.
+func (w *InnerWindow) MinSize() fyne.Size {
+	size := w.BaseWidget.MinSize()
+	if w.owner != nil {
+		size.Height = min(size.Height, w.owner.maxWindowHeight())
+	}
+	return size
 }
 
 func (w *InnerWindow) Container() *fyne.Container {
@@ -280,7 +292,7 @@ func (w *InnerWindow) CreateRenderer() fyne.WidgetRenderer {
 	var topBorder, bottomBorder, leftBorder, rightBorder *draggableBorder
 	var borders []fyne.CanvasObject
 
-	objects := []fyne.CanvasObject{w.bg, contentBG, bar, w.content}
+	objects := []fyne.CanvasObject{w.bg, contentBG, bar, w.content} // content is at bodyIndex
 
 	if !w.DisableResize {
 		topBorder = newDraggableBorder(w, resizeUp)
@@ -305,6 +317,7 @@ func (w *InnerWindow) CreateRenderer() fyne.WidgetRenderer {
 		rightBorder:  rightBorder,
 		borders:      borders,
 		contentBG:    contentBG,
+		scroll:       container.NewVScroll(container.NewWithoutLayout()),
 	}
 	r.Layout(w.Size())
 	return r
@@ -351,6 +364,27 @@ type innerWindowRenderer struct {
 	rightBorder  fyne.CanvasObject
 
 	borders []fyne.CanvasObject // all border handles, for show/hide
+
+	scroll    *container.Scroll // holds the content while it is taller than the window
+	scrolling bool
+}
+
+const bodyIndex = 3 // index in innerWindowRenderer.objects of the content or its scroll
+
+// setScrolling moves the content into or out of the scroll container.
+func (i *innerWindowRenderer) setScrolling(on bool) {
+	if i.scrolling == on {
+		return
+	}
+	i.scrolling = on
+	if on {
+		i.scroll.Content = i.win.content
+		i.objects[bodyIndex] = i.scroll
+	} else {
+		i.scroll.Content = container.NewWithoutLayout()
+		i.objects[bodyIndex] = i.win.content
+	}
+	i.scroll.Refresh()
 }
 
 func (i *innerWindowRenderer) Objects() []fyne.CanvasObject { return i.objects }
@@ -372,6 +406,7 @@ func (i *innerWindowRenderer) Layout(size fyne.Size) {
 
 	// When minimized only the title bar is shown (tray-style).
 	if i.win.minimized {
+		i.setScrolling(false)
 		i.contentBG.Hide()
 		i.win.content.Hide()
 		i.setBordersVisible(false)
@@ -386,8 +421,10 @@ func (i *innerWindowRenderer) Layout(size fyne.Size) {
 
 	i.contentBG.Move(contentPos)
 	i.contentBG.Resize(contentDimensions)
-	i.win.content.Move(contentPos)
-	i.win.content.Resize(contentDimensions)
+	i.setScrolling(i.win.content.MinSize().Height > contentDimensions.Height+0.5) // tolerate float rounding
+	body := i.objects[bodyIndex]
+	body.Move(contentPos)
+	body.Resize(contentDimensions)
 
 	// Layout resize handles
 	if !i.win.DisableResize {

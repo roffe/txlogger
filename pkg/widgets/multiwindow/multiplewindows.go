@@ -3,6 +3,7 @@ package multiwindow
 import (
 	"encoding/json"
 	"errors"
+	"math"
 	"time"
 
 	"fyne.io/fyne/v2"
@@ -262,6 +263,14 @@ func (m *MultipleWindows) refreshChildren() {
 	m.content.Refresh()
 }
 
+// maxWindowHeight is the tallest a window may be forced to be by its content.
+func (m *MultipleWindows) maxWindowHeight() float32 {
+	if height := m.content.Size().Height; m.LockViewport && height > 0 {
+		return height
+	}
+	return math.MaxFloat32
+}
+
 // confine limits pos so the title bar of a window of the given size stays
 // reachable when LockViewport is set. A window wider than the viewport can
 // slide left far enough to show its right edge.
@@ -278,6 +287,7 @@ func (m *MultipleWindows) confine(pos fyne.Position, size fyne.Size) fyne.Positi
 }
 
 func (m *MultipleWindows) setupChild(w *InnerWindow) {
+	w.owner = m
 	w.OnDragged = func(ev *fyne.DragEvent) {
 		// ev.Dragged is the total delta since the drag started, so the clamp
 		// below absorbs overshoot instead of drifting the window off the cursor.
@@ -426,6 +436,7 @@ func (m *MultipleWindows) LoadLayout(windows []WindowProperties) error {
 					float32(h.Ratios.W*float64(viewportSize.Width)),
 					float32(h.Ratios.H*float64(viewportSize.Height)),
 				)
+				size.Height = min(size.Height, m.maxWindowHeight())
 
 				preMaxPos := fyne.NewPos(
 					float32(h.PreMaximizedPos.X*float64(viewportSize.Width)),

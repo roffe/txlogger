@@ -11,7 +11,11 @@ func (m *multiWinLayout) Layout(objects []fyne.CanvasObject, _ fyne.Size) {
 	for _, w := range objects { // update the windows so they have real size
 		// not Size.Max: its Vector2 arg escapes to the heap on every layout pass
 		minSize, size := w.MinSize(), w.Size()
-		w.Resize(fyne.NewSize(max(minSize.Width, size.Width), max(minSize.Height, size.Height)))
+		height := max(minSize.Height, size.Height)
+		if m.mw != nil && minSize.Height == m.mw.maxWindowHeight() {
+			height = minSize.Height // the content scrolls, keep all of the window in view
+		}
+		w.Resize(fyne.NewSize(max(minSize.Width, size.Width), height))
 	}
 	if m.mw != nil {
 		if size := m.mw.content.Size(); size != m.viewport {

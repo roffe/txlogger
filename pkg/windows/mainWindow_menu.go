@@ -1163,7 +1163,7 @@ func (mw *MainWindow) openMultiMap(typ symbol.ECUType, title string, data string
 	}
 
 	mw.wm.Add(mapWindow)
-	mapWindow.Resize(fyne.NewSize(1000, 750))
+	mapWindow.Resize(fyne.NewSize(1000, 750).Min(mw.wm.Size()))
 }
 
 // closedLoopRegion flags the cells of a fuel map (X = airmass, Y = rpm) that lie

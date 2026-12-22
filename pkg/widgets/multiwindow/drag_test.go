@@ -4,8 +4,10 @@ import (
 	"testing"
 
 	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/driver/desktop"
 	"fyne.io/fyne/v2/test"
 	"fyne.io/fyne/v2/widget"
+	"github.com/roffe/txlogger/pkg/widgets/mapviewer"
 )
 
 // Dragging a window past the viewport edge and back must leave it under the
@@ -144,5 +146,61 @@ func TestTallWindowTitleStaysVisible(t *testing.T) {
 	}
 	if got := w.Position().Y; got != 0 {
 		t.Fatalf("restored layout: y = %v, want 0", got)
+	}
+}
+
+func TestTallMapScrollsToLastRow(t *testing.T) {
+	const rows = 64
+	test.NewTempApp(t)
+	m := NewMultipleWindows()
+	m.LockViewport = true
+	win := test.NewTempWindow(t, m)
+	win.Resize(fyne.NewSize(800, 450))
+
+	mv, err := mapviewer.New(&mapviewer.Config{
+		XData: []float64{0, 1, 2},
+		YData: make([]float64, rows),
+		ZData: make([]float64, 3*rows),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := NewInnerWindow("map", mv)
+	m.Add(w)
+	r := test.TempWidgetRenderer(t, w).(*innerWindowRenderer)
+
+	viewport := m.content.Size()
+	if w.Position().Y != 0 || w.Size().Height != viewport.Height {
+		t.Fatalf("window at %v %v does not fill the viewport height %v", w.Position(), w.Size(), viewport)
+	}
+	if !r.scrolling {
+		t.Fatal("tall map does not scroll")
+	}
+
+	r.scroll.ScrollToBottom()
+	driver := fyne.CurrentApp().Driver()
+	bottom := driver.AbsolutePositionForObject(mv).Y + mv.Size().Height
+	if limit := driver.AbsolutePositionForObject(m).Y + viewport.Height; bottom > limit {
+		t.Fatalf("map ends at y=%v, below the viewport at %v", bottom, limit)
+	}
+
+	mv.SelectedY = rows - 1
+	mv.MouseDown(&desktop.MouseEvent{
+		PointEvent: fyne.PointEvent{Position: fyne.NewPos(mv.Size().Width/2, mv.Size().Height-10)},
+		Button:     desktop.MouseButtonPrimary,
+	})
+	if mv.SelectedY != 0 {
+		t.Fatalf("clicking the last row selected row %d", mv.SelectedY)
+	}
+
+	w.OnMinimized()
+	if r.scrolling || w.Size().Height >= viewport.Height {
+		t.Fatalf("minimized window still scrolls, size %v", w.Size())
+	}
+	w.OnMinimized()
+
+	win.Resize(fyne.NewSize(800, 1800))
+	if r.scrolling || w.Size().Height <= viewport.Height || mv.Size().Height < mv.MinSize().Height {
+		t.Fatalf("window did not grow back to fit the map: window %v, map %v", w.Size(), mv.Size())
 	}
 }
