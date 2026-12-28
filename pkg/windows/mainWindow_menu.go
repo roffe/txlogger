@@ -588,10 +588,11 @@ func (mw *MainWindow) openHexEditor() {
 	}
 
 	he := hexeditor.New(hexeditor.Config{
-		Data:     data,
-		OnEdit:   onEdit,
-		OnSave:   onSave,
-		SymbolAt: symAt,
+		Data:        data,
+		OnEdit:      onEdit,
+		OnSave:      onSave,
+		ConfirmSave: mw.confirmSave,
+		SymbolAt:    symAt,
 	})
 	inner := multiwindow.NewInnerWindowWithIcon("Hex editor", he, theme.DocumentIcon())
 	mw.wm.Add(inner)
@@ -869,11 +870,13 @@ func (mw *MainWindow) newMapViewer(typ symbol.ECUType, mapName string, regionMap
 	}
 
 	saveFileFunc := func(data []float64) {
-		if err := writeMap(mw.fw, mw.filename, axis.Z, data); err != nil {
-			mw.Error(err)
-			return
-		}
-		mw.Log(fmt.Sprintf("Saved %s", axis.Z))
+		mw.confirmSave(func() {
+			if err := writeMap(mw.fw, mw.filename, axis.Z, data); err != nil {
+				mw.Error(err)
+				return
+			}
+			mw.Log(fmt.Sprintf("Saved %s", axis.Z))
+		})
 	}
 
 	var xPrecision, yPrecision, zPrecision int
