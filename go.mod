@@ -8,7 +8,7 @@ replace fyne.io/fyne/v2 => github.com/roffe/fyne/v2 v2.0.0-20261215123803-0556ae
 //replace go.bug.st/serial => ../../../go.bug.st/serial
 
 require (
-	fyne.io/fyne/v2 v2.8.3
+	fyne.io/fyne/v2 v2.8.5
 	github.com/Microsoft/go-winio v0.6.4
 	github.com/avast/retry-go/v4 v4.7.0
 	github.com/dweymouth/fyne-tooltip v0.5.0
@@ -17,10 +17,10 @@ require (
 	github.com/go-gl/glfw/v3.4/glfw v0.1.0-pre.2
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/hajimehoshi/go-mp3 v0.3.4
-	github.com/roffe/bdmtool/v3 v3.0.12
+	github.com/roffe/bdmtool/v3 v3.0.14
 	github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974
 	github.com/roffe/ecusymbol v1.6.0
-	github.com/roffe/gocan/v2 v2.2.0
+	github.com/roffe/gocan/v2 v2.3.0
 	github.com/stretchr/testify v1.12.1
 	github.com/yuin/gopher-lua v1.1.2
 	go.bug.st/serial v1.8.0
@@ -46,6 +46,7 @@ require (
 	github.com/go-text/typesetting v0.3.5 // indirect
 	github.com/gogpu/naga v0.22.4 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
+	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/gotmc/libusb/v2 v2.6.0 // indirect
 	github.com/hack-pad/go-indexeddb v0.3.2 // indirect
 	github.com/hack-pad/safejs v0.1.1 // indirect
