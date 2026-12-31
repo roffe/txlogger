@@ -40,8 +40,8 @@ github.com/go-text/typesetting-utils v0.0.0-20260419141703-4ffe8874dabc h1:8FGo2
 github.com/go-text/typesetting-utils v0.0.0-20260419141703-4ffe8874dabc/go.mod h1:3/62I4La/HBRX9TcTpBj4eipLiwzf+vhI+7whTc9V7o=
 github.com/godbus/dbus/v5 v5.2.4 h1:F2gUCy++NMIxGmo9J+z5le/+ZC8W1OgeR51P4i9ZB/U=
 github.com/godbus/dbus/v5 v5.2.4/go.mod h1:3AAv2+hPq5rdnr5txxxRwiGjPXamgoIHgz9FPBfOp3c=
-github.com/gogpu/naga v0.22.4 h1:GvQbi4lxWSLikd6YN/fxW+K0J4Uwx0s3B9W8fbOQAes=
-github.com/gogpu/naga v0.22.4/go.mod h1:15sQaHKkbqXcwTN+hHYGLsA0WBBnkmYzne/eF5p5WEg=
+github.com/gogpu/naga v0.22.12 h1:2NMLKndEyUMLIj6D/H+tteHbX3UrQ+kDcypB1+cEtPg=
+github.com/gogpu/naga v0.22.12/go.mod h1:ECTINZmFotQbzq0LMyUn7BMFHYGqQqX/HByIh+pwhD0=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
 github.com/gorilla/websocket v1.5.3 h1:saDtZ6Pbx/0u+bgYQ3q96pZgCzfhKXGPqt7kZ72aNNg=
@@ -79,12 +79,12 @@ github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974 h1:0sTHqcaQMYaRote/EY
 github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974/go.mod h1:qJAMUtwoSym/Ybjw8xt/iwCm19aAGiJtmSILHm6QHmY=
 github.com/roffe/ecusymbol v1.6.0 h1:+xZEXClpTpFU314EBJZVaw2/upZsRui2LHMq+RYG43c=
 github.com/roffe/ecusymbol v1.6.0/go.mod h1:qoDxW9dTubPJZS4MF4o/aLiyR12Dr2g3a6jY2x/o5gI=
-github.com/roffe/fyne/v2 v2.0.0-20261215123803-0556ae8f2f50 h1:cKXnqpI91PzqESCbP+mPWp8BR/Rg6VkyJN4wh9apZ9o=
-github.com/roffe/fyne/v2 v2.0.0-20261215123803-0556ae8f2f50/go.mod h1:dY40A5pYRARONfcB6xYbZWVdyOvALzC/8LUxiKTOJho=
+github.com/roffe/fyne/v2 v2.0.0-20261231194753-d5bf2a570f3d h1:jUSeBu3pnF4KgzXBULQ+Ef/js84+9vaPoZg7VTE8/58=
+github.com/roffe/fyne/v2 v2.0.0-20261231194753-d5bf2a570f3d/go.mod h1:G8fJ9FRC/jPBZucDblI7eRB9fHUyUgTYnR/h6nKt3F4=
 github.com/roffe/gocan/v2 v2.3.0 h1:WO1xSkLd8Fp3E61thbXut5smLR52CcsZ4XwY3X69GiU=
 github.com/roffe/gocan/v2 v2.3.0/go.mod h1:1HgIGwmYB5zSicSJqeRDeE76g+yRdR43ys7qkgYZfWc=
-github.com/roffe/gowgpu v0.0.0-20261116233338-127a502404a1 h1:leTtJlLiyI5XTChgT1fNlI7RA6CyY+3YFeHyuAKOTJ4=
-github.com/roffe/gowgpu v0.0.0-20261116233338-127a502404a1/go.mod h1:syUFuoUzBCEVPhcOS6uGU/rUD0rBbJXcsp2YVhISqgQ=
+github.com/roffe/gowgpu v0.0.0-20261231023653-5566e75ca217 h1:1awvehcL3eHl1f/gVNg6aOglShqUO7Lpa0A4/NVRliA=
+github.com/roffe/gowgpu v0.0.0-20261231023653-5566e75ca217/go.mod h1:tvWJkYtgMUOcKM7143tp7SI7uz6v9ABlYa0eLgnZPdc=
 github.com/rymdport/portal v0.4.2 h1:7jKRSemwlTyVHHrTGgQg7gmNPJs88xkbKcIL3NlcmSU=
 github.com/rymdport/portal v0.4.2/go.mod h1:kFF4jslnJ8pD5uCi17brj/ODlfIidOxlgUDTO5ncnC4=
 github.com/srwiley/oksvg v0.0.0-20221011165216-be6e8873101c h1:km8GpoQut05eY3GiYWEedbTT0qnSxrCjsVbb7yKY1KE=

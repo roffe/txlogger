@@ -3,7 +3,7 @@ module github.com/roffe/txlogger
 go 1.27.2
 
 //replace github.com/roffe/ecusymbol => ../ecusymbol
-replace fyne.io/fyne/v2 => github.com/roffe/fyne/v2 v2.0.0-20261215123803-0556ae8f2f50
+replace fyne.io/fyne/v2 => github.com/roffe/fyne/v2 v2.0.0-20261231194753-d5bf2a570f3d
 
 //replace go.bug.st/serial => ../../../go.bug.st/serial
 
@@ -44,7 +44,7 @@ require (
 	github.com/fyne-io/oksvg v0.2.1-0.20260918172519-a9af55fa95d9 // indirect
 	github.com/go-text/render v0.2.1 // indirect
 	github.com/go-text/typesetting v0.3.5 // indirect
-	github.com/gogpu/naga v0.22.4 // indirect
+	github.com/gogpu/naga v0.22.12 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
 	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/gotmc/libusb/v2 v2.6.0 // indirect
@@ -59,7 +59,7 @@ require (
 	github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646 // indirect
 	github.com/nicksnyder/go-i18n/v2 v2.7.0 // indirect
 	github.com/roffe/avrflash v0.0.0-20260923171743-6502105c9b8d // indirect
-	github.com/roffe/gowgpu v0.0.0-20261116233338-127a502404a1 // indirect
+	github.com/roffe/gowgpu v0.0.0-20261231023653-5566e75ca217 // indirect
 	github.com/rymdport/portal v0.4.2 // indirect
 	github.com/srwiley/oksvg v0.0.0-20221011165216-be6e8873101c // indirect
 	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef // indirect
