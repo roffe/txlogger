@@ -4,8 +4,8 @@ Website = "https://roffe.nu/"
 Icon = "Icon.png"
 Name = "txlogger"
 ID = "com.roffe.txlogger"
-Version = "2.2.5"
-Build = 938
+Version = "2.2.6"
+Build = 939
 
 [Migrations]
 fyneDo = true
