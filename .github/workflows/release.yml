@@ -103,7 +103,7 @@ jobs:
   announce:
     needs: [linux, windows]
     if: github.ref_type == 'tag'
-    uses: roffe/bdmtool/.github/workflows/announce.yml@master
+    uses: roffe/discord-announce/.github/workflows/announce.yml@master
     with:
       name: txlogger
       whatsnew: pkg/assets/WHATSNEW.md
