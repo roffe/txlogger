@@ -1,5 +1,5 @@
-fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4 h1:149/+Wa5EsLLXfyj2pdTmvnQf2VIlgCIwSjcCTHYhIo=
-fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4/go.mod h1:RVwqP9nYMo7h5zViCBHri2FgjXF7H2cub7MAq4NSoLs=
+fyne.io/systray v1.12.3 h1:TfXgJB6zgryFAEnQDkjPOD7FTAvc/R4C30vHmZkiwMw=
+fyne.io/systray v1.12.3/go.mod h1:RVwqP9nYMo7h5zViCBHri2FgjXF7H2cub7MAq4NSoLs=
 github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
 github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
 github.com/FyshOS/fancyfs v0.0.2 h1:gcReFTmp4pkL0aI0TiG16zZJPXnLMhSljkwMGyZtX4I=
@@ -24,8 +24,8 @@ github.com/fyne-io/gl-js v0.2.1-0.20261121122654-840fe93a293a h1:uruotqSpCeKY0Yl
 github.com/fyne-io/gl-js v0.2.1-0.20261121122654-840fe93a293a/go.mod h1:ZcepK8vmOYLu96JoxbCKJy2ybr+g1pTnaBDdl7c3ajI=
 github.com/fyne-io/glfw-js v0.4.0 h1:I9hREBeFyI10cNIqbMKYb1PRidyPDgwob8o2la9SfQo=
 github.com/fyne-io/glfw-js v0.4.0/go.mod h1:SDchsFZh4n7nVuBoiowOhOgIBdz+qUQVeC1w9fe2yVU=
-github.com/fyne-io/image v0.1.1 h1:WH0z4H7qfvNUw5l4p3bC1q70sa5+YWVt6HCj7y4VNyA=
-github.com/fyne-io/image v0.1.1/go.mod h1:xrfYBh6yspc+KjkgdZU/ifUC9sPA5Iv7WYUBzQKK7JM=
+github.com/fyne-io/image v0.1.2 h1:P1JUbuzGwzus+iW61FGd3xpUszT2fADzSVzPvYfVacg=
+github.com/fyne-io/image v0.1.2/go.mod h1:xrfYBh6yspc+KjkgdZU/ifUC9sPA5Iv7WYUBzQKK7JM=
 github.com/fyne-io/oksvg v0.2.1-0.20260918172519-a9af55fa95d9 h1:owsdpq6a2KhaAA/hoHGQmFM7kOgKo3srXZVGnbEUzr0=
 github.com/fyne-io/oksvg v0.2.1-0.20260918172519-a9af55fa95d9/go.mod h1:dJ9oEkPiWhnTFNCmRgEze+YNprJF7YRbpjgpWS4kzoI=
 github.com/go-gl/gl v0.0.0-20260331235117-4566fea9a276 h1:IO5P06Pcj9K04d+l4nrf3c2U56+dAotIFG6u4P1wAHI=
@@ -79,8 +79,8 @@ github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974 h1:0sTHqcaQMYaRote/EY
 github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974/go.mod h1:qJAMUtwoSym/Ybjw8xt/iwCm19aAGiJtmSILHm6QHmY=
 github.com/roffe/ecusymbol v1.6.0 h1:+xZEXClpTpFU314EBJZVaw2/upZsRui2LHMq+RYG43c=
 github.com/roffe/ecusymbol v1.6.0/go.mod h1:qoDxW9dTubPJZS4MF4o/aLiyR12Dr2g3a6jY2x/o5gI=
-github.com/roffe/fyne/v2 v2.0.0-20261231194753-d5bf2a570f3d h1:jUSeBu3pnF4KgzXBULQ+Ef/js84+9vaPoZg7VTE8/58=
-github.com/roffe/fyne/v2 v2.0.0-20261231194753-d5bf2a570f3d/go.mod h1:G8fJ9FRC/jPBZucDblI7eRB9fHUyUgTYnR/h6nKt3F4=
+github.com/roffe/fyne/v2 v2.0.0-20270101145558-6e28dad46a9a h1:3Qo0qx8TkJu+67/au7UUSu98z0f0nUocgcajEV1DC5Q=
+github.com/roffe/fyne/v2 v2.0.0-20270101145558-6e28dad46a9a/go.mod h1:Teusv3u1oboIYiTVDsyjAWf7bhQldugrkd9XR6tBbco=
 github.com/roffe/gocan/v2 v2.3.0 h1:WO1xSkLd8Fp3E61thbXut5smLR52CcsZ4XwY3X69GiU=
 github.com/roffe/gocan/v2 v2.3.0/go.mod h1:1HgIGwmYB5zSicSJqeRDeE76g+yRdR43ys7qkgYZfWc=
 github.com/roffe/gowgpu v0.0.0-20261231023653-5566e75ca217 h1:1awvehcL3eHl1f/gVNg6aOglShqUO7Lpa0A4/NVRliA=
