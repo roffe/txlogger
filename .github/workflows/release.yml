@@ -99,3 +99,13 @@ jobs:
         files: |
           txlogger.zip
           txlogger_setup.zip
+
+  announce:
+    needs: [linux, windows]
+    if: github.ref_type == 'tag'
+    uses: roffe/bdmtool/.github/workflows/announce.yml@master
+    with:
+      name: txlogger
+      whatsnew: pkg/assets/WHATSNEW.md
+    secrets:
+      webhook: ${{ secrets.DISCORD_WEBHOOK }}
