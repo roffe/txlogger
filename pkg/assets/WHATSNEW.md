@@ -1,3 +1,15 @@
+# 2.2.5
+- New adapter: CSS Electronics CANsub (CANsub.2 and CANsub.4, over USB or Ethernet), contributed by CSS Electronics. No driver needed. Pick CANsub in Settings and type the device address in the port box, for example 192.168.1.10 or the device's -usb.local / -eth.local name. Add @2 after the address to use the second CAN channel, like 192.168.1.10@2
+- Trionic 8 MCP binaries (the throttle supervisor, 256 kB) can now be opened, edited and saved. Both software versions, 2234 and 6311, open with 221 named calibration values and the three curves, and the checksums are fixed on save. These values include the limits that catch a runaway throttle, so txlogger asks before it saves a change. An edited file has not been flashed to a real MCP yet, so treat it as experimental
+- 9-3 XWD rear drive module (RDCM) binaries can now be opened, edited and saved, with named maps, curves and values for the Haldex clutch and the eLSD. Both the SPS file and a full flash image work, and the checksums are fixed on save
+- Live logging of the RDCM: open an RDCM binary and start logging, no symbols to pick. It logs supply voltage, clutch and eLSD valves, temperatures, wheel speeds and fault status. Not tried on a car yet
+- Trionic 8 MCP flashing: a write that fails halfway can now be flashed again over CAN. It could leave an MCP that only BDM could reach. The MCP's boot code is no longer written, even with Boot ticked in the CAN flasher
+- J2534: fixed interfaces that heard no normal 11-bit CAN traffic, which broke SW-CAN for some users. txlogger asked for 29-bit IDs on every connect and some drivers took that as 29-bit only
+- BDM Tool is no longer built into txlogger, it's its own program now: https://github.com/roffe/bdmtool/releases/latest. The copy in here was often a few versions behind, so you got old adapter firmware from the Firmware menu. Standalone you always get the latest one, and it gets fixes without waiting for a txlogger release
+- Fixed map windows ending up with the title bar or close button outside the workspace on small screens. Windows now move back in when you shrink txlogger, load an old layout or use the floating arrangement, and a window wider than the workspace can be dragged left to reach its close button
+- Maps taller than the workspace now scroll inside their window instead of getting cut off at the bottom
+- Fixed the symbol list covering the status bar when the txlogger window is small, like right after start. Same for other windows that open taller than the space there is. They get their full height back when you make txlogger bigger
+
 # 2.2.4
 - Fixed Avira, CrowdStrike and a few other virus scanners flagging j2534proxy.exe, the helper that loads 32-bit J2534 drivers, as a trojan. It was a false positive. The exe now carries version info, a manifest and an icon like txlogger.exe does
 - Fixed Kvaser adapters not working when txlogger was installed with txlogger_setup.exe. The installer shipped the 32-bit canlib32.dll, which the 64-bit txlogger can't load. The zip already had the right one

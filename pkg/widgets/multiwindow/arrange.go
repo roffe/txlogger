@@ -88,8 +88,8 @@ func (f *FloatingArranger) Layout(maxSize fyne.Size, confined bool, windows []*I
 			// Clamp positions to keep windows within bounds
 			maxX := maxSize.Width - window.MinSize().Width
 			maxY := maxSize.Height - window.MinSize().Height
-			posX = min(posX, maxX)
-			posY = min(posY, maxY)
+			posX = max(0, min(posX, maxX))
+			posY = max(0, min(posY, maxY))
 		}
 
 		pos := fyne.NewPos(posX, posY)

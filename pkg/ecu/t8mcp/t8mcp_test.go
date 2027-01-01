@@ -279,7 +279,12 @@ func opIndex(ops []string, from int, op string) int {
 }
 
 // mcpImage is a natural-order MCP image: partitions 1-3 and the shadow area
-// programmed, the rest erased, firmware version "MCPTEST_01" at 0x810C.
+// programmed, the application marker at 0x3FFF0, the rest erased, firmware
+// version "MCPTEST_01" at 0x810C.
+const markerAddr = 0x3FFF0
+
+var marker = []byte{0x5A, 0x5A, 0x5A, 0x5A}
+
 func mcpImage() []byte {
 	img := bytes.Repeat([]byte{0xFF}, mcpSize)
 	for i := 0; i < 0x18000; i++ {
@@ -287,6 +292,7 @@ func mcpImage() []byte {
 	}
 	copy(img, []byte{0x00, 0x08, 0x20, 0x00})
 	copy(img[0x810C:], "MCPTEST_01")
+	copy(img[markerAddr:], marker)
 	for i := 0x40000; i < mcpSize; i++ {
 		img[i] = byte(i)
 	}
@@ -590,9 +596,9 @@ func TestFlashECURejectsWrongSize(t *testing.T) {
 	}
 }
 
-// FlashECU erases and rewrites only the partitions whose md5 differs,
-// verifies them and marries the MCP. A byteswapped image is written in
-// natural byte order.
+// FlashECU erases the marker partition first, then the partitions whose md5
+// differs, rewrites them, verifies them and marries the MCP. A byteswapped
+// image is written in natural byte order.
 func TestFlashECU(t *testing.T) {
 	for _, c := range []struct {
 		name string
@@ -615,19 +621,20 @@ func TestFlashECU(t *testing.T) {
 			if !bytes.Equal(st.flash, want) {
 				t.Error("MCP flash does not hold the new image")
 			}
-			if !slices.Equal(st.eraseMasks, []uint64{0x4}) {
-				t.Errorf("erase masks %#x, want [0x4] (partition 3)", st.eraseMasks)
+			if !slices.Equal(st.eraseMasks, []uint64{0x80, 0x4}) {
+				t.Errorf("erase masks %#x, want [0x80 0x4] (partition 8, then 3)", st.eraseMasks)
 			}
 			if st.csumErrs != 0 {
 				t.Errorf("%d transfer blocks had a bad checksum", st.csumErrs)
 			}
-			// 256 blocks in partition 3, two of them left erased
-			if st.writes != 254 {
-				t.Errorf("%d blocks written, want 254", st.writes)
+			// 256 blocks in partition 3, two of them left erased, and the
+			// marker block of partition 8
+			if st.writes != 255 {
+				t.Errorf("%d blocks written, want 255", st.writes)
 			}
 			// compare md5, erase, verify md5, then marry as the last step
 			compare := opIndex(st.ops, 0, "md5 3")
-			erase := opIndex(st.ops, compare, "erase 5 0x4")
+			erase := opIndex(st.ops, opIndex(st.ops, compare, "erase 5 0x80"), "erase 5 0x4")
 			verify := opIndex(st.ops, erase, "md5 3")
 			marry := opIndex(st.ops, verify, "marry")
 			if compare < 0 || erase < 0 || verify < 0 || marry != len(st.ops)-1 {
@@ -640,26 +647,24 @@ func TestFlashECU(t *testing.T) {
 	}
 }
 
-// FlashECU leaves the boot partition alone unless the boot preference is
-// set; with it set, a changed boot partition is written together with the
-// shadow area. An image identical to the ECU is not erased at all.
+// FlashECU never writes the boot partition or the shadow area, whatever the
+// boot preference says. An image that only differs there is not flashed.
 func TestFlashECUBootPartition(t *testing.T) {
 	old := mcpImage()
 	newBoot := slices.Clone(old)
 	for i := 0x100; i < 0x200; i++ {
 		newBoot[i] ^= 0xA5
 	}
+	newBoot[0x40020] ^= 0xA5
 	for _, c := range []struct {
-		name      string
-		boot      bool
-		bin       []byte
-		wantMask  []uint64
-		wantFlash []byte
+		name string
+		boot bool
+		bin  []byte
 	}{
-		{"identical image", false, old, nil, old},
-		{"identical image, boot set", true, old, nil, old},
-		{"changed boot, boot unset", false, newBoot, nil, old},
-		{"changed boot, boot set", true, newBoot, []uint64{0x101}, newBoot},
+		{"identical image", false, old},
+		{"identical image, boot set", true, old},
+		{"changed boot, boot unset", false, newBoot},
+		{"changed boot, boot set", true, newBoot},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			app := test.NewTempApp(t)
@@ -671,28 +676,25 @@ func TestFlashECUBootPartition(t *testing.T) {
 				t.Fatal(err)
 			}
 			st := dev.snapshot()
-			if !slices.Equal(st.eraseMasks, c.wantMask) {
-				t.Errorf("erase masks %#x, want %#x", st.eraseMasks, c.wantMask)
+			if st.eraseMasks != nil {
+				t.Errorf("erase masks %#x, want none", st.eraseMasks)
 			}
-			if !bytes.Equal(st.flash, c.wantFlash) {
-				t.Error("MCP flash content is wrong")
+			if !bytes.Equal(st.flash, old) {
+				t.Error("MCP flash content changed")
 			}
-			if c.wantMask == nil {
-				if !rec.has("Noting to flash") {
-					t.Errorf("messages %q lack the nothing-to-flash notice", rec.msgs)
-				}
-				if st.married {
-					t.Error("MCP married without a flash")
-				}
-			} else if !st.married {
-				t.Error("MCP not married after the flash")
+			if !rec.has("Noting to flash") {
+				t.Errorf("messages %q lack the nothing-to-flash notice", rec.msgs)
+			}
+			if st.married {
+				t.Error("MCP married without a flash")
 			}
 		})
 	}
 }
 
 // FlashECU fails, without marrying, when the partitions read back with a
-// different md5 than the image.
+// different md5 than the image. The application marker is gone by then, so
+// the MCP boot stays in its SPI loader.
 func TestFlashECUVerifyFails(t *testing.T) {
 	test.NewTempApp(t)
 	old := mcpImage()
@@ -704,8 +706,15 @@ func TestFlashECUVerifyFails(t *testing.T) {
 	if err == nil || err.Error() != "failed md5 verification" {
 		t.Fatalf("FlashECU error %v, want failed md5 verification", err)
 	}
-	if dev.snapshot().married {
+	st := dev.snapshot()
+	if st.married {
 		t.Error("MCP married after a failed verification")
+	}
+	if len(st.eraseMasks) == 0 || st.eraseMasks[0] != 0x80 {
+		t.Errorf("erase masks %#x, want partition 8 (0x80) first", st.eraseMasks)
+	}
+	if bytes.Equal(st.flash[markerAddr:markerAddr+4], marker) {
+		t.Error("application marker still valid after a failed write")
 	}
 }
 

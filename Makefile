@@ -48,7 +48,7 @@ windows:
 ANDROID_DIR?=$(HOME)/Android
 ANDROID_NDK_HOME?=$(ANDROID_DIR)/android-ndk-r30
 ADB?=$(ANDROID_DIR)/platform-tools/adb
-# static libusb built with the NDK, combi and bdmtool link against it
+# static libusb built with the NDK, combi links against it
 ANDROID_LIBUSB?=$(ANDROID_DIR)/libusb/arm64-v8a
 
 android:

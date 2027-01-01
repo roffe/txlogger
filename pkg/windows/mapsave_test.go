@@ -12,6 +12,8 @@ import (
 	"strings"
 	"testing"
 
+	"fyne.io/fyne/v2/test"
+	"fyne.io/fyne/v2/widget"
 	symbol "github.com/roffe/ecusymbol"
 	"github.com/roffe/txlogger/pkg/ecu"
 )
@@ -70,6 +72,29 @@ func TestMapSave(t *testing.T) {
 			}
 		})
 	}
+}
+
+// The RDCM has no menus: every curve and table it loads is saved the same way.
+func TestMapSaveRDCM(t *testing.T) {
+	bin := cmp.Or(os.Getenv("RDCM_TESTFILE"), "/home/roffe/devel/XWD/firmware/sps/saab/ecu9304_12827612_20101222/01_12827612_m9303.AA")
+	data, err := os.ReadFile(bin)
+	if err != nil {
+		t.Skip(err)
+	}
+	_, fw, err := symbol.Load(bin, data, func(string) {})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var maps []string
+	for _, s := range fw.Symbols() {
+		if symbol.GetInfo(symbol.ECU_RDCM, s.Name).X != "" {
+			maps = append(maps, s.Name)
+		}
+	}
+	if len(maps) < 100 {
+		t.Fatalf("%d maps", len(maps))
+	}
+	saveEveryMap(t, bin, ecu.GetProfile("RDCM"), maps)
 }
 
 func saveEveryMap(t *testing.T, bin string, p *ecu.Profile, maps []string) {
@@ -140,5 +165,46 @@ func saveEveryMap(t *testing.T, bin string, p *ecu.Profile, maps []string) {
 	}
 	if saved == 0 {
 		t.Error("none of the menu maps is in this binary")
+	}
+}
+
+func TestMapSaveT8MCP(t *testing.T) {
+	bin := cmp.Or(os.Getenv("T8MCP_TESTFILE"), "/home/roffe/OneDrive/T8 Source/MCP/bin/r1.1 231 5GAE.bin")
+	data, err := os.ReadFile(bin)
+	if err != nil {
+		t.Skip(err)
+	}
+	_, fw, err := symbol.Load(bin, data, func(string) {})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var maps []string
+	for _, s := range fw.Symbols() {
+		if !strings.HasSuffix(s.Name, "_Axis") {
+			maps = append(maps, s.Name)
+		}
+	}
+	if len(maps) != 224 {
+		t.Fatalf("%d values and curves, want 224", len(maps))
+	}
+	saveEveryMap(t, bin, ecu.GetProfile("T8 MCP"), maps)
+}
+
+func TestConfirmSaveT8MCP(t *testing.T) {
+	w := test.NewTempWindow(t, widget.NewLabel(""))
+	mw := &MainWindow{Window: w}
+	saved := false
+	save := func() { saved = true }
+
+	mw.confirmSave(save)
+	if !saved {
+		t.Fatal("other binaries must save without asking")
+	}
+
+	saved = false
+	mw.fw = &symbol.T8MCPFile{}
+	mw.confirmSave(save)
+	if saved || w.Canvas().Overlays().Top() == nil {
+		t.Fatal("an MCP binary must ask before saving")
 	}
 }

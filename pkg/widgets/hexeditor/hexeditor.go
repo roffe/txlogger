@@ -39,10 +39,11 @@ func asciiStartFor(bpr int) int { return 10 + 3*bpr + (bpr-1)/8 + 1 }
 func lineCharsFor(bpr int) int { return asciiStartFor(bpr) + bpr + 1 }
 
 type Config struct {
-	Data     []byte                   // live backing slice of the binary
-	OnEdit   func(offset int, b byte) // called after every byte change, undo included
-	OnSave   func() error             // persist Data
-	SymbolAt func(offset int) string  // optional symbol name for the status bar
+	Data        []byte                   // live backing slice of the binary
+	OnEdit      func(offset int, b byte) // called after every byte change, undo included
+	OnSave      func() error             // persist Data
+	ConfirmSave func(save func())        // decides whether save runs, optional
+	SymbolAt    func(offset int) string  // optional symbol name for the status bar
 }
 
 type undoEntry struct {
@@ -300,6 +301,14 @@ func (he *HexEditor) save() {
 	if he.cfg.OnSave == nil {
 		return
 	}
+	if he.cfg.ConfirmSave != nil {
+		he.cfg.ConfirmSave(he.persist)
+		return
+	}
+	he.persist()
+}
+
+func (he *HexEditor) persist() {
 	if err := he.cfg.OnSave(); err != nil {
 		he.status.SetText("save failed: " + err.Error())
 		return

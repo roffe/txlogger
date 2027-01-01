@@ -19,8 +19,6 @@ import (
 	"fyne.io/fyne/v2/driver/desktop"
 	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
-	"github.com/roffe/bdmtool/v3/bdm"
-	"github.com/roffe/bdmtool/v3/icons"
 	symbol "github.com/roffe/ecusymbol"
 	"github.com/roffe/gocan/v2"
 	"github.com/roffe/txlogger/pkg/assets"
@@ -189,7 +187,6 @@ func (mw *MainWindow) setupMenu() {
 			fyne.NewMenuItemWithIcon("Estimated output", theme.InfoIcon(), mw.openEstimatedOutput),
 			fyne.NewMenuItemWithIcon("Cam timing", theme.InfoIcon(), mw.openCamTiming),
 			fyne.NewMenuItemWithIcon("T5 CLI", theme.ComputerIcon(), mw.openT5CLI),
-			fyne.NewMenuItemWithIcon("BDM Tool", icons.Get("app"), mw.openBDMTool),
 			//fyne.NewMenuItemWithIcon("Rescale AccPedalMap", theme.GridIcon(), func() {
 			//	mw.openRescaler(symbol.ECU_T8, "TrqMastCal.X_AccPedalMAP")
 			//}),
@@ -275,28 +272,6 @@ func (mw *MainWindow) openEstimatedOutput() {
 	inner := multiwindow.NewInnerWindowWithIcon(title, eo, theme.InfoIcon())
 	mw.wm.Add(inner)
 	inner.Resize(fyne.NewSize(920, 560))
-}
-
-func (mw *MainWindow) openBDMTool() {
-	if w := mw.wm.HasWindow("BDM Tool"); w != nil {
-		mw.wm.Raise(w)
-		return
-	}
-	var inner *multiwindow.InnerWindow
-	ui := bdm.New(&bdm.Config{
-		Window: mw.Window,
-		OpenFile: func(ext string, fn func(string)) {
-			widgets.SelectFile(func(r fyne.URIReadCloser) { r.Close(); fn(r.URI().Path()) }, ext[1:]+" file", ext[1:])
-		},
-		SaveFile: func(name, ext string, fn func(string)) { widgets.SaveFile(fn, ext[1:]+" file", ext[1:], name) },
-		OnExit:   func() { inner.Close() },
-	})
-	// File duplicates the panel buttons, so only Firmware and Help go in the bar.
-	bar := multiwindow.NewMenuBar(ui.Menu().Items...)
-	inner = multiwindow.NewInnerWindowWithIcon("BDM Tool", container.NewBorder(bar, nil, nil, nil, ui), icons.Get("app"))
-	inner.OnClose = ui.Disconnect
-	mw.wm.Add(inner)
-	inner.Resize(fyne.NewSize(470, 500))
 }
 
 // openMBT opens (or raises) the "T7 MBT ignition analyser": an offline
@@ -588,10 +563,11 @@ func (mw *MainWindow) openHexEditor() {
 	}
 
 	he := hexeditor.New(hexeditor.Config{
-		Data:     data,
-		OnEdit:   onEdit,
-		OnSave:   onSave,
-		SymbolAt: symAt,
+		Data:        data,
+		OnEdit:      onEdit,
+		OnSave:      onSave,
+		ConfirmSave: mw.confirmSave,
+		SymbolAt:    symAt,
 	})
 	inner := multiwindow.NewInnerWindowWithIcon("Hex editor", he, theme.DocumentIcon())
 	mw.wm.Add(inner)
@@ -869,11 +845,13 @@ func (mw *MainWindow) newMapViewer(typ symbol.ECUType, mapName string, regionMap
 	}
 
 	saveFileFunc := func(data []float64) {
-		if err := writeMap(mw.fw, mw.filename, axis.Z, data); err != nil {
-			mw.Error(err)
-			return
-		}
-		mw.Log(fmt.Sprintf("Saved %s", axis.Z))
+		mw.confirmSave(func() {
+			if err := writeMap(mw.fw, mw.filename, axis.Z, data); err != nil {
+				mw.Error(err)
+				return
+			}
+			mw.Log(fmt.Sprintf("Saved %s", axis.Z))
+		})
 	}
 
 	var xPrecision, yPrecision, zPrecision int
@@ -1163,7 +1141,7 @@ func (mw *MainWindow) openMultiMap(typ symbol.ECUType, title string, data string
 	}
 
 	mw.wm.Add(mapWindow)
-	mapWindow.Resize(fyne.NewSize(1000, 750))
+	mapWindow.Resize(fyne.NewSize(1000, 750).Min(mw.wm.Size()))
 }
 
 // closedLoopRegion flags the cells of a fuel map (X = airmass, Y = rpm) that lie

@@ -8,13 +8,11 @@ import (
 	"fmt"
 	"time"
 
-	"fyne.io/fyne/v2"
 	"github.com/roffe/gocan/v2"
 	"github.com/roffe/txlogger/pkg/dtc"
 	"github.com/roffe/txlogger/pkg/ecu"
 	"github.com/roffe/txlogger/pkg/ecu/t8legion"
 	"github.com/roffe/txlogger/pkg/model"
-	"github.com/roffe/txlogger/pkg/widgets/settings"
 )
 
 func init() {
@@ -79,6 +77,12 @@ func (t *Client) PrintECUInfo(ctx context.Context) error {
 	return nil
 }
 
+// markerPartition is partition 8 (0x38000-0x3FFFF). The MCP boot starts the
+// application only when 5A5A5A5A is at 0x3FFF0 and stays in its SPI loader
+// otherwise. Erasing this partition first and writing it last means a write
+// that fails leaves an MCP that can still be flashed over CAN.
+const markerPartition = uint64(1 << 7)
+
 func (t *Client) FlashECU(ctx context.Context, bin []byte) error {
 	if len(bin) != 0x40100 {
 		return errors.New("err: Invalid T8 MCP file size")
@@ -89,8 +93,9 @@ func (t *Client) FlashECU(ctx context.Context, bin []byte) error {
 	if err := t.legion.StartSecondaryBootloader(ctx); err != nil {
 		return err
 	}
-	boot := fyne.CurrentApp().Preferences().BoolWithFallback(settings.PrefsBoot, false)
-	fmask, err := t.legion.DeterminePartitionmask(ctx, bin, t8legion.EcuByte_MCP, boot, true, false)
+	// boot is false: partition 1 and the shadow area hold the MCP boot, its
+	// SPI loader and the reset vectors, and are never erased.
+	fmask, err := t.legion.DeterminePartitionmask(ctx, bin, t8legion.EcuByte_MCP, false, true, false)
 	if err != nil {
 		return err
 	}
@@ -98,8 +103,11 @@ func (t *Client) FlashECU(ctx context.Context, bin []byte) error {
 		t.cfg.OnMessage("Noting to flash, ecu and local bin are same.. returning")
 		return nil
 	}
-	err = t.legion.EraseFlash(ctx, t8legion.EcuByte_MCP, fmask)
-	if err != nil {
+	fmask |= markerPartition
+	if err := t.legion.EraseFlash(ctx, t8legion.EcuByte_MCP, markerPartition); err != nil {
+		return err
+	}
+	if err := t.legion.EraseFlash(ctx, t8legion.EcuByte_MCP, fmask&^markerPartition); err != nil {
 		return err
 	}
 	start := time.Now()
