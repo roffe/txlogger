@@ -80,7 +80,8 @@ type InnerWindow struct {
 	bgFillColor fyne.ThemeColorName
 	content     *fyne.Container
 
-	maximized bool
+	maximized bool // has a size to restore: maximized, or placed by the grid arranger
+	fills     bool // maximized to the whole viewport and follows its size
 	minimized bool
 	active    bool
 
@@ -222,6 +223,7 @@ func (w *InnerWindow) SetMaximized(maximized bool, prePos fyne.Position, preSize
 
 // setMaximized refreshes on change so the maximize/restore button icon follows the state.
 func (w *InnerWindow) setMaximized(maximized bool) {
+	w.fills = false
 	if w.maximized == maximized {
 		return
 	}

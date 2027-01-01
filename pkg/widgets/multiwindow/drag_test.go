@@ -1,6 +1,7 @@
 package multiwindow
 
 import (
+	"encoding/json"
 	"testing"
 
 	"fyne.io/fyne/v2"
@@ -164,6 +165,60 @@ func TestFixedSizeWindowFitsViewport(t *testing.T) {
 	win.Resize(fyne.NewSize(1000, 800))
 	if got := w.Size(); got != fyne.NewSize(300, 550) {
 		t.Fatalf("size in a larger viewport = %v, want 300x550", got)
+	}
+}
+
+func TestMaximizedWindowFollowsViewport(t *testing.T) {
+	win, m, w := newLockedViewport(t, fyne.NewSize(200, 100))
+	w.Move(fyne.NewPos(30, 30))
+	w.Resize(fyne.NewSize(300, 250))
+	fills := func(when string) {
+		t.Helper()
+		if w.Position() != fyne.NewPos(0, 0) || w.Size() != m.content.Size() {
+			t.Fatalf("%s: window at %v %v does not fill %v", when, w.Position(), w.Size(), m.content.Size())
+		}
+	}
+
+	w.OnMaximized()
+	fills("maximized")
+	win.Resize(fyne.NewSize(800, 500))
+	fills("smaller viewport")
+	win.Resize(fyne.NewSize(1400, 900))
+	fills("larger viewport")
+
+	w.OnMinimized()
+	win.Resize(fyne.NewSize(900, 600))
+	if w.Size().Width != minimizedWidth {
+		t.Fatalf("minimized window is %v wide", w.Size().Width)
+	}
+	w.OnMinimized()
+	fills("restored from the tray")
+
+	saved, err := m.JsonLayout()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var layout []WindowProperties
+	if err := json.Unmarshal(saved, &layout); err != nil {
+		t.Fatal(err)
+	}
+
+	w.OnMaximized()
+	if w.Position() != fyne.NewPos(30, 30) || w.Size() != fyne.NewSize(300, 250) {
+		t.Fatalf("restored to %v %v", w.Position(), w.Size())
+	}
+
+	if err := m.LoadLayout(layout); err != nil {
+		t.Fatal(err)
+	}
+	win.Resize(fyne.NewSize(1100, 700))
+	fills("loaded from a layout")
+
+	m.Arrange(&GridArranger{})
+	size := w.Size()
+	win.Resize(fyne.NewSize(1200, 800))
+	if w.Size() != size {
+		t.Fatalf("grid window went from %v to %v", size, w.Size())
 	}
 }
 

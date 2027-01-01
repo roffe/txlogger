@@ -361,8 +361,12 @@ func (m *MultipleWindows) setupChild(w *InnerWindow) {
 			w.preMinimizedSize = w.Size()
 			w.preMinimizedPos = w.Position()
 		} else {
-			w.Resize(w.preMinimizedSize)
-			w.Move(m.confine(w.preMinimizedPos, w.preMinimizedSize))
+			size := w.preMinimizedSize
+			if w.fills {
+				size = m.content.Size()
+			}
+			w.Resize(size)
+			w.Move(m.confine(w.preMinimizedPos, size))
 			m.Raise(w)
 		}
 		w.Refresh()
@@ -410,6 +414,7 @@ func (m *MultipleWindows) setupChild(w *InnerWindow) {
 			rm.Start()
 		}
 		w.setMaximized(!w.maximized)
+		w.fills = w.maximized
 		m.Raise(w)
 	}
 
@@ -449,6 +454,7 @@ func (m *MultipleWindows) LoadLayout(windows []WindowProperties) error {
 				w.Move(m.confine(position, size.Max(w.MinSize())))
 				w.Resize(size)
 				w.SetMaximized(h.Maximized, preMaxPos, preMaxSize)
+				w.fills = h.Maximized && h.Ratios.W > 0.999 && h.Ratios.H > 0.999
 				break
 			}
 		}
