@@ -5,9 +5,7 @@
 - Live logging of the RDCM: open an RDCM binary and start logging, no symbols to pick. It logs supply voltage, clutch and eLSD valves, temperatures, wheel speeds and fault status. Not tried on a car yet
 - Trionic 8 MCP flashing: a write that fails halfway can now be flashed again over CAN. It could leave an MCP that only BDM could reach. The MCP's boot code is no longer written, even with Boot ticked in the CAN flasher
 - J2534: fixed interfaces that heard no normal 11-bit CAN traffic, which broke SW-CAN for some users. txlogger asked for 29-bit IDs on every connect and some drivers took that as 29-bit only
-- BDM Tool: the Firmware menu now installs CombiAdapter firmware 2.6 and ArduBDM firmware 1.4. Combi 2.6 clears its CAN filter when the CAN channel is closed, so other programs no longer hear nothing from the ECU after txlogger has used the adapter
-- BDM Tool: ArduBDM is now one adapter with a port box that shows what is plugged into each port, like in Settings
-- BDM Tool: fixed an ArduBDM that never answered on connect and only sent zeros. The reset pulse was too short, so the board didn't start
+- BDM Tool is no longer built into txlogger, it's its own program now: https://github.com/roffe/bdmtool/releases/latest. The copy in here was often a few versions behind, so you got old adapter firmware from the Firmware menu. Standalone you always get the latest one, and it gets fixes without waiting for a txlogger release
 - Fixed map windows ending up with the title bar or close button outside the workspace on small screens. Windows now move back in when you shrink txlogger, load an old layout or use the floating arrangement, and a window wider than the workspace can be dragged left to reach its close button
 - Maps taller than the workspace now scroll inside their window instead of getting cut off at the bottom
 

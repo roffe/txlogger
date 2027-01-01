@@ -25,10 +25,5 @@ while read -r path ver rpath rver; do
 	printf '%-28s %-44s %s\n' "$repo" "$ver" "$state"
 done
 
-fyne() { grep -o 'roffe/fyne/v2 v[^ ]*' "$1" | cut -d' ' -f2; }
-if [[ -f ../bdmtool/go.mod && $(fyne go.mod) != "$(fyne ../bdmtool/go.mod)" ]]; then
-	echo "!! bdmtool pins fyne $(fyne ../bdmtool/go.mod), go.work builds will fail until it matches"
-fi
-
 echo "== third-party direct deps with updates"
 go list -m -u -f '{{if and .Update (not .Indirect) (not .Replace)}}{{.Path}} {{.Version}} -> {{.Update.Version}}{{end}}' all | grep -v '^$' || echo "none"

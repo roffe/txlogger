@@ -71,10 +71,6 @@ github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646 h1:zYyBkD/k9seD2A7fsi6
 github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646/go.mod h1:jpp1/29i3P1S/RLdc7JQKbRpFeM1dOBd8T9ki5s+AY8=
 github.com/nicksnyder/go-i18n/v2 v2.7.0 h1:oiVQUmuCeNggvm/fUVb6/R0aP82BDVphZnmVHwut+J0=
 github.com/nicksnyder/go-i18n/v2 v2.7.0/go.mod h1:ZMYiWg8ndQSGNk4zbzbyJjrrVjQjuQ8pERFrnBik+c8=
-github.com/roffe/avrflash v0.0.0-20260923171743-6502105c9b8d h1:15takAoOsj2Y3J/w2jGXS7iZpxatynhSiyNkthEnlPc=
-github.com/roffe/avrflash v0.0.0-20260923171743-6502105c9b8d/go.mod h1:gsCOTJJVNf5jNAutAGwvkKPB5f9nt/+gjpwzJ7y9CVI=
-github.com/roffe/bdmtool/v3 v3.0.14 h1:+XUvDChN1I2R46142rhynx5ey4GVGRxuy+gpRLOR2I8=
-github.com/roffe/bdmtool/v3 v3.0.14/go.mod h1:t3LLzpU98gudI6Gv/uFC4U4MOjGb83gVsoSQUDwbSg8=
 github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974 h1:0sTHqcaQMYaRote/EYtlRXixwaCrR7nUkFQqEAioX5A=
 github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974/go.mod h1:qJAMUtwoSym/Ybjw8xt/iwCm19aAGiJtmSILHm6QHmY=
 github.com/roffe/ecusymbol v1.6.0 h1:+xZEXClpTpFU314EBJZVaw2/upZsRui2LHMq+RYG43c=

@@ -17,7 +17,6 @@ require (
 	github.com/go-gl/glfw/v3.4/glfw v0.1.0-pre.2
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/hajimehoshi/go-mp3 v0.3.4
-	github.com/roffe/bdmtool/v3 v3.0.14
 	github.com/roffe/browse v0.0.0-20261004104941-eb6d091b1974
 	github.com/roffe/ecusymbol v1.6.0
 	github.com/roffe/gocan/v2 v2.3.0
@@ -58,7 +57,6 @@ require (
 	github.com/mdlayher/socket v0.5.1 // indirect
 	github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646 // indirect
 	github.com/nicksnyder/go-i18n/v2 v2.7.0 // indirect
-	github.com/roffe/avrflash v0.0.0-20260923171743-6502105c9b8d // indirect
 	github.com/roffe/gowgpu v0.0.0-20261231023653-5566e75ca217 // indirect
 	github.com/rymdport/portal v0.4.2 // indirect
 	github.com/srwiley/oksvg v0.0.0-20221011165216-be6e8873101c // indirect
