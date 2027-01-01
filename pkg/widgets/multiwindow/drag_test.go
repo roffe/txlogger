@@ -149,6 +149,24 @@ func TestTallWindowTitleStaysVisible(t *testing.T) {
 	}
 }
 
+// A window opened at a fixed size must not reach below the viewport, and gets
+// its height back when there is room for it.
+func TestFixedSizeWindowFitsViewport(t *testing.T) {
+	win, m, w := newLockedViewport(t, fyne.NewSize(200, 100))
+	win.Resize(fyne.NewSize(1000, 450))
+
+	w.Move(fyne.NewPos(30, 30))
+	w.Resize(fyne.NewSize(300, 550))
+	if got, limit := w.Position().Y+w.Size().Height, m.content.Size().Height; w.Position().Y != 0 || got != limit {
+		t.Fatalf("window spans y = %v to %v, want 0 to %v", w.Position().Y, got, limit)
+	}
+
+	win.Resize(fyne.NewSize(1000, 800))
+	if got := w.Size(); got != fyne.NewSize(300, 550) {
+		t.Fatalf("size in a larger viewport = %v, want 300x550", got)
+	}
+}
+
 func TestTallMapScrollsToLastRow(t *testing.T) {
 	const rows = 64
 	test.NewTempApp(t)

@@ -8,6 +8,7 @@
 - BDM Tool is no longer built into txlogger, it's its own program now: https://github.com/roffe/bdmtool/releases/latest. The copy in here was often a few versions behind, so you got old adapter firmware from the Firmware menu. Standalone you always get the latest one, and it gets fixes without waiting for a txlogger release
 - Fixed map windows ending up with the title bar or close button outside the workspace on small screens. Windows now move back in when you shrink txlogger, load an old layout or use the floating arrangement, and a window wider than the workspace can be dragged left to reach its close button
 - Maps taller than the workspace now scroll inside their window instead of getting cut off at the bottom
+- Fixed the symbol list covering the status bar when the txlogger window is small, like right after start. Same for other windows that open taller than the space there is. They get their full height back when you make txlogger bigger
 
 # 2.2.4
 - Fixed Avira, CrowdStrike and a few other virus scanners flagging j2534proxy.exe, the helper that loads 32-bit J2534 drivers, as a trojan. It was a false positive. The exe now carries version info, a manifest and an icon like txlogger.exe does

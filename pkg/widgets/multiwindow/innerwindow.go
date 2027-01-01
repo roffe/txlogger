@@ -98,6 +98,8 @@ type InnerWindow struct {
 	onClose func() `json:"-"`
 
 	owner *MultipleWindows
+
+	wantHeight float32 // requested height, before the viewport limited it
 }
 
 // NewInnerWindow creates a new window border around the given `content`, displaying the `title` along the top.
@@ -149,6 +151,21 @@ func (w *InnerWindow) MinSize() fyne.Size {
 		size.Height = min(size.Height, w.owner.maxWindowHeight())
 	}
 	return size
+}
+
+// Resize keeps the window inside a locked viewport. One that had to be made
+// shorter gets the requested height back when the viewport grows.
+func (w *InnerWindow) Resize(size fyne.Size) {
+	w.wantHeight = size.Height
+	if w.owner == nil {
+		w.BaseWidget.Resize(size)
+		return
+	}
+	size.Height = min(size.Height, w.owner.maxWindowHeight())
+	w.BaseWidget.Resize(size)
+	if pos := w.owner.confine(w.Position(), size); pos != w.Position() {
+		w.Move(pos)
+	}
 }
 
 func (w *InnerWindow) Container() *fyne.Container {
