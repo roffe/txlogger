@@ -1,3 +1,6 @@
+# 2.2.6
+- Fixed a maximized window inside txlogger, like the Dashboard, keeping its old size when you resize the txlogger window
+
 # 2.2.5
 - New adapter: CSS Electronics CANsub (CANsub.2 and CANsub.4, over USB or Ethernet), contributed by CSS Electronics. No driver needed. Pick CANsub in Settings and type the device address in the port box, for example 192.168.1.10 or the device's -usb.local / -eth.local name. Add @2 after the address to use the second CAN channel, like 192.168.1.10@2
 - Trionic 8 MCP binaries (the throttle supervisor, 256 kB) can now be opened, edited and saved. Both software versions, 2234 and 6311, open with 221 named calibration values and the three curves, and the checksums are fixed on save. These values include the limits that catch a runaway throttle, so txlogger asks before it saves a change. An edited file has not been flashed to a real MCP yet, so treat it as experimental
